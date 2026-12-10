@@ -1,13 +1,11 @@
 import requests
 from bs4 import BeautifulSoup
-import csv  # 引入专门处理表格的工具
-
-url = "http://quotes.toscrape.com/" 
-headers = {"User-Agent": "Mozilla/5.0"}
-
+import csv
+url="http://quotes.toscrape.com/"
+headers={"User-Agent":"Mozilla/5.0"}
 print("正在请求网页...")
-response = requests.get(url, headers=headers)
-soup = BeautifulSoup(response.text, "html.parser")
+response=requests.get(url,headers=headers)
+soup=BeatuifulSoup(response.text,"html.parser")
 quotes = soup.find_all("div", class_="quote")
 
 print(f"共找到 {len(quotes)} 条名言，准备存入表格...")
